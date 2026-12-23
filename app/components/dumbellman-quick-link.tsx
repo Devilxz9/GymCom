@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { RoutePathContext } from "./route-video-cleanup";
 
 const prompts = [
   {
@@ -23,10 +24,15 @@ const prompts = [
 ];
 
 export default function DumbellmanQuickLink() {
+  const pathname = useContext(RoutePathContext);
   const [promptIndex, setPromptIndex] = useState(0);
   const [isLeaving, setIsLeaving] = useState(false);
 
   useEffect(() => {
+    if (pathname === "/dumbellman") {
+      return;
+    }
+
     let transitionTimer: number | undefined;
     const rotationTimer = window.setInterval(() => {
       setIsLeaving(true);
@@ -42,7 +48,11 @@ export default function DumbellmanQuickLink() {
         window.clearTimeout(transitionTimer);
       }
     };
-  }, []);
+  }, [pathname]);
+
+  if (pathname === "/dumbellman") {
+    return null;
+  }
 
   return (
     <Link

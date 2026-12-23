@@ -37,10 +37,38 @@ a {
 }
 
 .home-page {
+  isolation: isolate;
   margin: 0 auto;
   max-width: 1600px;
   overflow: hidden;
   padding: 0 6.25%;
+  position: relative;
+  z-index: 1;
+}
+
+.home-background {
+  height: min(920px, 110vh);
+  inset: 0 0 auto;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+
+.home-background img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.home-page .brand {
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+.home-page .brand-mark {
+  background: #fff;
+  color: #35393d;
 }
 
 .site-header {
@@ -93,9 +121,7 @@ a {
 
 .hero {
   align-items: center;
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.96), transparent 58%),
-    linear-gradient(135deg, #eeece6 0%, #fbfaf7 49%, #e9e9e5 100%);
+  background: transparent;
   border: 1px solid rgba(32, 33, 31, 0.035);
   border-radius: 24px;
   display: flex;
@@ -179,15 +205,17 @@ a {
 }
 
 .hero h1 {
+  color: #fff;
   font-size: clamp(38px, 4.7vw, 64px);
   font-weight: 540;
   letter-spacing: -4px;
   line-height: 1.07;
   margin: 0;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.42);
 }
 
 .hero h1 em {
-  color: #7d8388;
+  color: #f0efed;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
 }
@@ -537,6 +565,16 @@ a {
     padding: 0 5%;
   }
 
+  .home-background {
+    height: min(49vw, 180px);
+  }
+
+  .home-background img {
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.3);
+  }
+
   .site-header {
     height: 72px;
   }
@@ -598,17 +636,27 @@ a {
 
   .hero {
     border-radius: 19px;
-    min-height: 330px;
+    min-height: 270px;
   }
 
   .hero-content {
-    padding: 40px 19px;
+    padding: 24px 19px;
+  }
+
+  .programs {
+    padding-top: 12px;
   }
 
   .hero h1 {
     font-size: clamp(39px, 11vw, 56px);
     letter-spacing: -2.5px;
     line-height: 1.08;
+  }
+
+  .hero h1,
+  .hero h1 em {
+    color: var(--foreground);
+    text-shadow: none;
   }
 
   .desktop-break {
@@ -1829,12 +1877,13 @@ a {
 
 @media (max-width: 600px) {
   .dumbellman-quick-link {
-    gap: 0;
+    gap: 8px;
     height: 44px;
-    padding: 5px 10px;
+    max-width: calc(100vw - 150px);
+    padding: 5px 12px;
     right: 16px;
     top: 12px;
-    width: min(246px, calc(100vw - 162px));
+    width: max-content;
   }
 
   .dumbellman-quick-link-icon,
@@ -1853,6 +1902,7 @@ a {
   }
 
   .dumbellman-quick-link-window {
+    flex: 0 1 auto;
     height: 17px;
   }
 }
