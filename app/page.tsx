@@ -1,69 +1,196 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const programs = [
+  {
+    name: "Beginner",
+    number: "01",
+    description: "Build your foundation. Every expert started somewhere.",
+    href: "/beginners",
+    className: "beginner",
+    level: "Just getting started",
+  },
+  {
+    name: "Intermediate",
+    number: "02",
+    description: "Find your rhythm and turn good habits into real progress.",
+    href: "/intermediate",
+    className: "intermediate",
+    level: "Ready for more",
+  },
+  {
+    name: "Advanced",
+    number: "03",
+    description: "Push your limits. You’ve got the discipline to go further.",
+    href: "/advanced",
+    className: "advanced",
+    level: "Take it further",
+  },
+];
+
+const cardioPrograms = [
+  {
+    name: "Beginner",
+    number: "01",
+    description: "Start building stamina with easy, low-impact cardio.",
+    href: "/cardio/beginners",
+    className: "cardio-beginner",
+    level: "Low impact",
+  },
+  {
+    name: "Intermediate",
+    number: "02",
+    description: "Build endurance with faster pace and dynamic movement.",
+    href: "/cardio/intermediate",
+    className: "cardio-intermediate",
+    level: "Build endurance",
+  },
+  {
+    name: "Advanced",
+    number: "03",
+    description: "Challenge yourself with explosive, high-intensity intervals.",
+    href: "/cardio/advanced",
+    className: "cardio-advanced",
+    level: "High intensity",
+  },
+];
+
+function ArrowIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="arrow-icon"
+      fill="none"
+      viewBox="0 0 20 20"
+    >
+      <path
+        d="M4.167 10h11.666M10 4.167 15.833 10 10 15.833"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="home-page">
+      <header className="site-header">
+        <Link aria-label="GymCom home" className="brand" href="/">
+          <span aria-hidden="true" className="brand-mark">
+            G
+          </span>
+          <span>GymCom</span>
+        </Link>
+        <a className="header-link" href="#programs">
+          Find your level <ArrowIcon />
+        </a>
+      </header>
+
+      <section aria-labelledby="hero-title" className="hero">
+        <div aria-hidden="true" className="hero-orbit hero-orbit-one" />
+        <div aria-hidden="true" className="hero-orbit hero-orbit-two" />
+        <div className="hero-content">
+          <h1 id="hero-title">
+            The only bad workout
+            <br className="desktop-break" /> is the one that <em>didn’t happen.</em>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-description">
+            Wherever you’re starting from, there’s a place for you here.
+            Choose your pace and let’s get moving.
+          </p>
+
+        </div>
+      </section>
+
+      <section aria-labelledby="programs-title" className="programs" id="programs">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Your journey, your strength</p>
+            <h2 id="programs-title">Strength Training</h2>
+          </div>
+          <p className="section-aside">
+            Pick the path that feels right.
+            <br />
+            We’ll take it one rep at a time.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="program-grid">
+          {programs.map((program, index) => (
+            <Link
+              className={`program-card ${program.className}`}
+              href={program.href}
+              key={program.name}
+              style={{ animationDelay: `${index * 120}ms` }}
+            >
+              <span className="card-image" />
+              <span aria-hidden="true" className="card-number">
+                {program.number}
+              </span>
+              <span className="card-content">
+                <span className="card-level">{program.level}</span>
+                <span className="card-title">{program.name}</span>
+                <span className="card-description">{program.description}</span>
+                <span aria-hidden="true" className="card-action">
+                  <ArrowIcon />
+                </span>
+              </span>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section
+        aria-labelledby="cardio-title"
+        className="programs cardio-programs"
+        id="cardio"
+      >
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Move at your pace</p>
+            <h2 id="cardio-title">Find your cardio</h2>
+          </div>
+          <p className="section-aside">
+            Choose a level and get moving.
+            <br />
+            Follow along with each exercise video.
+          </p>
+        </div>
+
+        <div className="program-grid">
+          {cardioPrograms.map((program, index) => (
+            <Link
+              className={`program-card ${program.className}`}
+              href={program.href}
+              key={program.name}
+              style={{ animationDelay: `${index * 120}ms` }}
+            >
+              <span className="card-image" />
+              <span aria-hidden="true" className="card-number">
+                {program.number}
+              </span>
+              <span className="card-content">
+                <span className="card-level">{program.level}</span>
+                <span className="card-title">{program.name}</span>
+                <span className="card-description">{program.description}</span>
+                <span aria-hidden="true" className="card-action">
+                  <ArrowIcon />
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <Link aria-label="GymCom home" className="footer-brand" href="/">
+          GymCom
+        </Link>
+        <span>Progress looks good on you.</span>
+        <span className="footer-year">MOVE WITH INTENTION · © 2026</span>
+      </footer>
+    </main>
   );
 }
