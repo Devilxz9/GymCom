@@ -19,9 +19,6 @@ export default function CardioLibrary({
           </span>
           <span>GymCom</span>
         </Link>
-        <Link className="workout-home-link" href="/">
-          <span aria-hidden="true">←</span> All levels
-        </Link>
       </header>
 
       <div className="workout-container">
@@ -42,7 +39,7 @@ export default function CardioLibrary({
           <p className="cardio-focus">{plan.focus}</p>
           <div className="exercise-grid">
             {plan.exercises.map((exercise) => (
-              <CardioExerciseCard exercise={exercise} key={exercise.name} />
+              <CardioExerciseCard exercise={exercise} key={exercise.videoId} />
             ))}
           </div>
         </section>

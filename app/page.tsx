@@ -83,9 +83,6 @@ export default function Home() {
           </span>
           <span>GymCom</span>
         </Link>
-        <a className="header-link" href="#programs">
-          Find your level <ArrowIcon />
-        </a>
       </header>
 
       <section aria-labelledby="hero-title" className="hero">
@@ -100,7 +97,6 @@ export default function Home() {
             Wherever you’re starting from, there’s a place for you here.
             Choose your pace and let’s get moving.
           </p>
-
         </div>
       </section>
 

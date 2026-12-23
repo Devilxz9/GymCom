@@ -16,40 +16,34 @@ export type CardioPlan = {
 export const cardioPlans: Record<WorkoutLevelId, CardioPlan> = {
   beginners: {
     name: "Beginner",
-    focus:
-      "Equipment-free cardio that builds stamina and can support weight management when practiced consistently.",
+    focus: "Follow-along at-home cardio sessions with no gym equipment needed.",
     heroImage:
       "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1800&q=85",
     exercises: [
       {
-        name: "Shadow Boxing Intervals",
-        description:
-          "Use simple punch combinations and light footwork in intervals; slow down or pause as needed.",
-        videoId: "Q7VZf-2SwA0",
+        name: "30-Minute Fat Burning Cardio",
+        description: "Full-body cardio and abs workout with no equipment.",
+        videoId: "s5BJ30AIErM",
       },
       {
-        name: "Alternating Reverse Lunge to Knee Drive",
-        description:
-          "Step back into a comfortable lunge, then drive that knee forward as you stand. Use a smaller range to start.",
-        videoId: "PyvB_cpVRLI",
+        name: "30-Minute Fat Burning Cardio",
+        description: "Full-body, no-jumping HIIT cardio workout.",
+        videoId: "W4eKVKwf3rQ",
       },
       {
-        name: "Standing Knee Drives",
-        description:
-          "Alternate controlled knee lifts with an upright posture and steady breathing.",
-        videoId: "z-npwxjp144",
+        name: "30-Minute Fat Burning Cardio",
+        description: "Walking-based cardio workout for the full body.",
+        videoId: "ow3hpYJqYEI",
       },
       {
-        name: "Bodyweight Squat to Toe Reach",
-        description:
-          "Squat only as low as comfortable, then stand and reach across toward the opposite foot.",
-        videoId: "Y_1GiKHzXcU",
+        name: "10-Minute Fat Burning Cardio",
+        description: "No-jumping, apartment-friendly cardio with no equipment.",
+        videoId: "PqqJBaE4srs",
       },
       {
-        name: "Step-Back Burpees (No Jump)",
-        description:
-          "Step your feet back one at a time, then return to standing and reach overhead. Skip the jump and move at your own pace.",
-        videoId: "4bkOIruGAho",
+        name: "20-Minute Fat Burning Cardio",
+        description: "An achievable no-equipment workout for total beginners.",
+        videoId: "nardrbgqZ00",
       },
     ],
   },

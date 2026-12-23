@@ -18,9 +18,6 @@ export default function WorkoutLibrary({
           </span>
           <span>GymCom</span>
         </Link>
-        <Link className="workout-home-link" href="/">
-          <span aria-hidden="true">←</span> All levels
-        </Link>
       </header>
 
       <div className="workout-container">
